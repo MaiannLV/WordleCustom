@@ -2,16 +2,91 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     text-align: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(-45deg, #1de9b6, #00c853, #69f0ae, #00e676);
+    background-size: 400% 400%;
     margin: 0;
-    padding: 20px;
+    padding: 8px;
     min-height: 100vh;
     color: #fff;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 230, 118, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(29, 233, 182, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(105, 240, 174, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatShift 20s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatShift {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(20px, -20px);
+    }
+    50% {
+        transform: translate(-20px, 20px);
+    }
+    75% {
+        transform: translate(10px, -10px);
+    }
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Main content container */
+body > h1,
+body > #day-info,
+body > #game-board,
+body > #keyboard,
+body > #message,
+body > details {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#game-container {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 h1 {
-    margin-bottom: 10px;
-    font-size: 3em;
+    margin: 8px 0 3px 0;
+    font-size: 2em;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
     animation: bounce 2s ease-in-out infinite;
 }
@@ -46,27 +121,27 @@ h1 {
 
 #game-board {
     display: grid;
-    grid-template-rows: repeat(6, 60px);
-    grid-template-columns: repeat(5, 60px);
-    gap: 8px;
+    grid-template-rows: repeat(6, 45px);
+    grid-template-columns: repeat(5, 45px);
+    gap: 4px;
     justify-content: center;
-    margin-bottom: 20px;
+    margin: 8px auto;
     perspective: 1000px;
 }
 
 .tile {
-    width: 60px;
-    height: 60px;
+    width: 45px;
+    height: 45px;
     border: 2px solid rgba(255, 255, 255, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
+    font-size: 20px;
     font-weight: bold;
     background-color: rgba(255, 255, 255, 0.1);
     text-transform: uppercase;
     box-sizing: border-box;
-    border-radius: 8px;
+    border-radius: 6px;
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
 }
@@ -93,21 +168,21 @@ h1 {
     background: linear-gradient(135deg, #6aaa64, #4a7c4a);
     color: white;
     box-shadow: 0 0 20px rgba(106, 170, 100, 0.6);
-    animation: flip 0.6s ease-out, glow 2s ease-in-out infinite;
+    animation: flip 0.6s ease-out, glow 2s ease-in-out infinite 0.6s;
 }
 
 .present {
     background: linear-gradient(135deg, #c9b458, #a88a3d);
     color: white;
     box-shadow: 0 0 20px rgba(201, 180, 88, 0.6);
-    animation: flip 0.6s ease-out 0.1s both, glow 2s ease-in-out infinite;
+    animation: flip 0.6s ease-out, glow 2s ease-in-out infinite 0.6s;
 }
 
 .absent {
     background: linear-gradient(135deg, #787c7e, #5a5d60);
     color: white;
     box-shadow: 0 0 20px rgba(120, 124, 126, 0.4);
-    animation: flip 0.6s ease-out 0.2s both;
+    animation: flip 0.6s ease-out;
 }
 
 @keyframes flip {
@@ -135,26 +210,30 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    max-width: 600px;
-    margin: 20px auto 0;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 15px;
-    border-radius: 15px;
-    backdrop-filter: blur(10px);
+    gap: 3px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    backdrop-filter: none;
+    margin-top: 10px;
 }
 
 .key {
     margin: 0;
-    padding: 10px 14px;
+    padding: 5px 7px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
     border: 1px solid rgba(255, 255, 255, 0.3);
-    font-size: 14px;
+    font-size: 10px;
     font-weight: 600;
     cursor: pointer;
-    border-radius: 8px;
+    border-radius: 4px;
     color: white;
     transition: all 0.2s ease;
+}
+
+.key-row-break {
+    flex-basis: 100%;
+    height: 0;
 }
 
 .key:hover {
@@ -167,6 +246,34 @@ h1 {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
     transform: translateY(0);
     box-shadow: 0 3px 7px rgba(0, 0, 0, 0.2);
+}
+
+.key-absent {
+    background: linear-gradient(135deg, #787c7e, #5a5d60) !important;
+    border-color: #5a5d60 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.key-absent:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    opacity: 0.8;
+}
+
+.key-absent:active {
+    background: linear-gradient(135deg, #6a6d70, #4a4d50) !important;
+}
+
+.key-present {
+    background: linear-gradient(135deg, #c9b458, #a88a3d) !important;
+    border-color: #a88a3d !important;
+    color: white !important;
+}
+
+.key-correct {
+    background: linear-gradient(135deg, #6aaa64, #4a7c4a) !important;
+    border-color: #4a7c4a !important;
+    color: white !important;
 }
 
 #message {

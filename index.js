@@ -13,6 +13,7 @@ const cols = 5;
 let currentRow = 0;
 let currentCol = 0;
 let gameOver = false;
+let keyMap = {}; // Track letter states: 'absent', 'present', 'correct', or null
 
 // Custom words for each day (30 words)
 const words = [
@@ -56,28 +57,42 @@ for (let i = 0; i < rows * cols; i++) {
     board.appendChild(tile);
 }
 
-// Create keyboard
-const keys = "QWERTYUIOPASDFGHJKLZXCVBNM".split('');
-keys.forEach(letter => {
-    const keyBtn = document.createElement('button');
-    keyBtn.textContent = letter;
-    keyBtn.classList.add('key');
-    keyBtn.addEventListener('click', () => handleKey(letter));
-    keyboard.appendChild(keyBtn);
+// Create keyboard with proper rows
+const keyRows = [
+    "QWERTYUIOP".split(''),
+    "ASDFGHJKL".split(''),
+    "ZXCVBNM".split('')
+];
+
+keyRows.forEach((row, rowIndex) => {
+    row.forEach(letter => {
+        const keyBtn = document.createElement('button');
+        keyBtn.textContent = letter;
+        keyBtn.classList.add('key');
+        keyBtn.addEventListener('click', () => handleKey(letter));
+        keyboard.appendChild(keyBtn);
+    });
+    
+    // Add Enter and Backspace on the last row
+    if (rowIndex === keyRows.length - 1) {
+        const enterBtn = document.createElement('button');
+        enterBtn.textContent = "Enter";
+        enterBtn.classList.add('key');
+        enterBtn.addEventListener('click', () => handleKey('Enter'));
+        keyboard.appendChild(enterBtn);
+
+        const backBtn = document.createElement('button');
+        backBtn.textContent = "⌫";
+        backBtn.classList.add('key');
+        backBtn.addEventListener('click', () => handleKey('Backspace'));
+        keyboard.appendChild(backBtn);
+    }
+    
+    // Add row break
+    const rowBreak = document.createElement('div');
+    rowBreak.classList.add('key-row-break');
+    keyboard.appendChild(rowBreak);
 });
-
-// Add Enter and Backspace
-const enterBtn = document.createElement('button');
-enterBtn.textContent = "Enter";
-enterBtn.classList.add('key');
-enterBtn.addEventListener('click', () => handleKey('Enter'));
-keyboard.appendChild(enterBtn);
-
-const backBtn = document.createElement('button');
-backBtn.textContent = "⌫";
-backBtn.classList.add('key');
-backBtn.addEventListener('click', () => handleKey('Backspace'));
-keyboard.appendChild(backBtn);
 
 // Handle keyboard input
 document.addEventListener('keydown', (e) => {
@@ -109,16 +124,24 @@ function checkWord() {
     const guessArr = guess.split('');
     const wordArr = word.split('');
 
-    // Color feedback
+    // Color feedback with staggered animation
     for (let i = 0; i < cols; i++) {
         const tile = board.children[currentRow * cols + i];
-        if (guessArr[i] === wordArr[i]) {
-            tile.classList.add('correct');
-        } else if (wordArr.includes(guessArr[i])) {
-            tile.classList.add('present');
-        } else {
-            tile.classList.add('absent');
-        }
+        const letter = guessArr[i];
+        
+        // Use setTimeout to delay the class addition
+        setTimeout(() => {
+            if (guessArr[i] === wordArr[i]) {
+                tile.classList.add('correct');
+                updateKeyboardLetter(letter, 'correct');
+            } else if (wordArr.includes(guessArr[i])) {
+                tile.classList.add('present');
+                updateKeyboardLetter(letter, 'present');
+            } else {
+                tile.classList.add('absent');
+                updateKeyboardLetter(letter, 'absent');
+            }
+        }, i * 100);
     }
 
     if (guess === word) {
@@ -133,6 +156,31 @@ function checkWord() {
             showPopup(`😔 Sad booooo, good luck tomorrow! The word was "${word}"`);
         }
     }
+}
+
+function updateKeyboardLetter(letter, status) {
+    // Only update if this letter hasn't been marked as correct yet
+    if (keyMap[letter] === 'correct') return;
+    
+    // Update present if it was absent, or update to new status
+    if (keyMap[letter] === 'present' && status === 'absent') return;
+    
+    keyMap[letter] = status;
+    
+    // Find and update the button
+    const keyBtns = keyboard.querySelectorAll('.key');
+    keyBtns.forEach(btn => {
+        if (btn.textContent === letter) {
+            btn.classList.remove('key-absent', 'key-present', 'key-correct');
+            if (status === 'absent') {
+                btn.classList.add('key-absent');
+            } else if (status === 'present') {
+                btn.classList.add('key-present');
+            } else if (status === 'correct') {
+                btn.classList.add('key-correct');
+            }
+        }
+    });
 }
 
 // Popup logic
