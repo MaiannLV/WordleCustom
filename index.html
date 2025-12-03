@@ -4,14 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom Wordle for Ewen</title>
+    <title>Wordle for Ewen</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Ewen's Wordle of the Day</h1>
+    <h1>Wordle for Ewen ❤️</h1>
+    <p id="day-info"></p>
     <div id="game-board"></div>
     <div id="keyboard"></div>
     <p id="message"></p>
+
+    <!-- Hidden section for you to preview all words -->
+    <details>
+        <summary>Show All Words (For You)</summary>
+        <ul id="word-list"></ul>
+    </details>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <p id="popup-message">🎉</p>
+            <button id="popup-close">See you again tomorrow wooo!! ✨</button>
+        </div>
+    </div>
+
     <script src="index.js"></script>
 </body>
 </html>
