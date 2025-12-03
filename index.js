@@ -17,9 +17,9 @@ let keyMap = {}; // Track letter states: 'absent', 'present', 'correct', or null
 
 // Custom words for each day (30 words)
 const words = [
-    "APPLE", "HEART", "SMILE", "HONEY", "LUCKY", "DREAM", "KISSY", "SWEET", "LOVER", "ANGEL",
-    "PEARL", "MUSIC", "STARS", "HAPPY", "FLAME", "ROSES", "CHARM", "MAGIC", "FAITH", "GRACE",
-    "PEACE", "UNITY", "TRUST", "LIGHT", "HOPEY", "CUDDY", "BLOSS", "CANDY", "AMOUR", "BLISS"
+    "CUTIE", "HEART", "SHREK", "PADME", "YUMMY", "DREAM", "KISSY", "SWEET", "LOVER", "BOOBS",
+    "LAYLA", "STINK", "MUNGO", "WIERD", "SLEEP", "MARRY", "AMAZE", "HAPPY", "SAUCE", "FREAK",
+    "RETRO", "KYLIE", "WALLE", "MISSY", "FUNKY", "SMELL", "ADORE", "WALES", "CRUSH", "POOCH"
 ];
 
 // ✅ Toggle for testing
