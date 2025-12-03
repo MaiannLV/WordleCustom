@@ -1,0 +1,75 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+#game-board {
+    display: grid;
+    grid-template-rows: repeat(6, 60px);
+    grid-template-columns: repeat(5, 60px);
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tile {
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    background-color: white;
+    text-transform: uppercase;
+}
+
+.correct {
+    background-color: #6aaa64; /* Green */
+    color: white;
+}
+
+.present {
+    background-color: #c9b458; /* Yellow */
+    color: white;
+}
+
+.absent {
+    background-color: #787c7e; /* Gray */
+    color: white;
+}
+
+#keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.key {
+    margin: 4px;
+    padding: 10px 14px;
+    background-color: #ddd;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.key:active {
+    background-color: #bbb;
+}
+
+#message {
+    font-size: 18px;
+    margin-top: 15px;
+    font-weight: bold;
+}
